@@ -81,6 +81,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Default mock research posts
   const defaultPosts = [
     {
+      id: 4,
+      title: 'Multimodal Semantic Search over CAD STEP Assemblies using OpenCascade and Uni3D',
+      category: 'Research Observation',
+      date: 'July 15, 2026',
+      content: 'Investigated methods for retrieving CAD files (STEP format) based on natural language queries by combining open-source geometric parser libraries and 3D deep learning models. Specifically, I utilized OpenCascade to parse STEP files, extracting topological structure and boundary representations (B-Rep). The extracted geometric point clouds were then mapped to the unified 3D representation neural network, Uni3D, for extracting high-dimensional visual and structural embeddings. To align these 3D features with textual queries, I employed local LLMs (specifically Qwen 2.5 via Ollama) to clean, restructure, and tag metadata parsed from CAD assemblies. In my experiments, integrating these multimodal embeddings and applying reranking (via sentence transformers) significantly improved the semantic retrieval accuracy of CAD assemblies compared to simple keyword-based search. This hybrid AI architecture establishes a strong baseline for industrial part retrieval.'
+    },
+    {
       id: 1,
       title: 'Adversarial Prompting and Refusal Robustness in Clinical NLP Systems',
       category: 'Research Observation',
@@ -105,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Load posts from localStorage or load defaults
   let posts = JSON.parse(localStorage.getItem('research_posts'));
-  const currentVersion = '5'; // Force reset cache for new admin layout
+  const currentVersion = '6'; // Force reset cache for new admin layout
   const savedVersion = localStorage.getItem('posts_version');
   
   if (!posts || posts.length === 0 || savedVersion !== currentVersion) {
