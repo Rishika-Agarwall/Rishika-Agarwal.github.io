@@ -82,10 +82,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const defaultPosts = [
     {
       id: 4,
-      title: 'Multimodal Semantic Search over CAD STEP Assemblies using OpenCascade and Uni3D',
+      title: 'Semantic CAD Retrieval: Integrating OpenCascade, CLIP-Aligned Uni3D, and Local Qwen 2.5 LLMs',
       category: 'Research Observation',
       date: 'July 15, 2026',
-      content: 'Investigated methods for retrieving CAD files (STEP format) based on natural language queries by combining open-source geometric parser libraries and 3D deep learning models. Specifically, I utilized OpenCascade to parse STEP files, extracting topological structure and boundary representations (B-Rep). The extracted geometric point clouds were then mapped to the unified 3D representation neural network, Uni3D, for extracting high-dimensional visual and structural embeddings. To align these 3D features with textual queries, I employed local LLMs (specifically Qwen 2.5 via Ollama) to clean, restructure, and tag metadata parsed from CAD assemblies. In my experiments, integrating these multimodal embeddings and applying reranking (via sentence transformers) significantly improved the semantic retrieval accuracy of CAD assemblies compared to simple keyword-based search. This hybrid AI architecture establishes a strong baseline for industrial part retrieval.'
+      content: 'For my current work at Arnold IT Systems GmbH, I have been researching semantic CAD retrieval systems to query 3D models using natural language. This involves three core components: (1) Geometric Parsing & STEP Files (OpenCascade): I utilized the OpenCascade geometry kernel to parse standard CAD STEP files, extracting precise boundary representations (B-Rep) and assembly hierarchies. These are converted into high-density point clouds for downstream neural network ingestion. (2) CLIP-Aligned 3D Feature Extraction (Uni3D): For processing STL files (which represent 3D surfaces as triangulated meshes), I employed Uni3D. Uni3D is a state-of-the-art CLIP-aligned 3D model that maps 3D point clouds into the same joint embedding space as text and 2D images. By leveraging contrastive pre-training, it enables zero-shot text-to-3D retrieval, allowing users to query STL and STEP-derived geometries directly with text descriptions. (3) Data Cleaning & Metadata Enrichment (Qwen 2.5): To process and clean noisy CAD metadata, I transitioned to Qwen 2.5 (deployed locally via Ollama). Qwen 2.5 demonstrates significantly better instruction-following, structured JSON output generation, and reasoning capabilities than previous open-source LLMs (like Llama 3 or Qwen 1.5). It parses raw assembly names and outputs clean, semantic tags that enrich the search index.'
     },
     {
       id: 1,
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Load posts from localStorage or load defaults
   let posts = JSON.parse(localStorage.getItem('research_posts'));
-  const currentVersion = '6'; // Force reset cache for new admin layout
+  const currentVersion = '7'; // Force reset cache for new admin layout
   const savedVersion = localStorage.getItem('posts_version');
   
   if (!posts || posts.length === 0 || savedVersion !== currentVersion) {
